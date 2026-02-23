@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ran-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      - key: OPENAI_WHISPER_API_KEY
+        sync: false
+      - key: OPENAI_WHISPER_BASE_URL
+        sync: false
+      - key: DASHSCOPE_API_KEY
+        sync: false
+      - key: DASHSCOPE_ASR_MODEL
+        sync: false
